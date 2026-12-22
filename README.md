@@ -19,6 +19,10 @@ The batch total counts each verified card UID once. The app includes the failure
 
 ## Supported hardware
 
+<img src="docs/consultingjoe-nfc-business-card.jpg" width="640" alt="Black and copper ConsultingJoe circuit-board business card with a visible NFC antenna around the Tap Here area">
+
+*The 2026 ConsultingJoe business card programmed with NFC Initializer.*
+
 This app targets **NXP NT3H2111W0FHKH**, the **NTAG I²C plus 1K**. It checks the chip version, initializes a blank NDEF area, writes the 872-byte Type 2 Capability Container (`E1 10 6D 00`), and stores `https://ConsultingJoe.com` as an NDEF URI. It reads both the capacity and the URL back before counting the card.
 
 The capacity bytes are one-time programmable over NFC. Cards with a different capacity or an existing different NDEF message are skipped. The app leaves NFC access writable. [NXP datasheet](https://www.nxp.com/docs/en/data-sheet/NT3H2111_2211.pdf) · [NXP memory configuration example](https://www.nxp.com/docs/en/application-note/AN11786.pdf#page=4)
